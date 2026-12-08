@@ -361,7 +361,7 @@ Statistiques » et « Export des erreurs en tickets Jira ».
 
 **Pourquoi** : ticket ARA-12. Dans l'onglet « Statistiques » du rapport, garder
 les entêtes de colonnes visibles pendant la lecture des tableaux longs. À partir
-de 48em de large, elles se collent sous la barre d'onglets au défilement de la
+de 48rem de large, elles se collent sous la barre d'onglets au défilement de la
 page. En dessous, le tableau garde son défilement horizontal DSFR : il est alors
 limité à 70vh de haut et l'entête se colle en haut du tableau. Dépend de l'entrée
 « Onglet Statistiques du rapport ».
