@@ -353,6 +353,33 @@ Statistiques » et « Export des erreurs en tickets Jira ».
 
 ---
 
+## Entêtes collantes dans les tableaux de statistiques
+
+**Date** : 2026-12-08
+
+**Branche** : `feature/ARA-12-entetes-stats-sticky`
+
+**Pourquoi** : ticket ARA-12. Dans l'onglet « Statistiques » du rapport, garder
+les entêtes de colonnes visibles pendant la lecture des tableaux longs. À partir
+de 48rem de large, elles se collent sous la barre d'onglets au défilement de la
+page. En dessous, le tableau garde son défilement horizontal DSFR : il est alors
+limité à 70vh de haut et l'entête se colle en haut du tableau. Dépend de l'entrée
+« Onglet Statistiques du rapport ».
+
+**Fichiers ajoutés (propres au fork)** : aucun.
+
+**Fichiers existants modifiés (risque de conflit)** :
+
+- `confiture-web-app/src/components/audit/AraTabs.vue` : mesure la hauteur de la
+  barre d'onglets et l'expose au panneau dans la variable CSS
+  `--tabs-sticky-bottom`
+- `confiture-web-app/src/components/report/ReportStatistics.vue` (fichier du
+  fork) : styles des entêtes collantes
+
+**Statut** : en cours.
+
+---
+
 ## Template pour une nouvelle entrée
 
 ```markdown
