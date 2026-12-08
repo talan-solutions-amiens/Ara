@@ -353,6 +353,110 @@ Statistiques » et « Export des erreurs en tickets Jira ».
 
 ---
 
+## Date de la version Ara réutilisée dans le pied de page
+
+**Date** : 2026-11-09
+
+**Pourquoi** : retour du juridique Talan (06/11/2026). Les mentions du pied de
+page identifient déjà Ara, la licence Etalab 2.0 et DesignGouv, mais la Licence
+Ouverte 2.0 exige en plus « la date de la dernière mise à jour de l'Information
+réutilisée » (voir `LICENCES.md`). Le pied de page affiche donc désormais
+« basé sur la solution Ara, version du 17/09/2026 » — date du dernier commit
+DISIC présent dans `main` (`f807c98`, repris par le merge `5a194b9` du
+21/09/2026), et non la date de notre merge.
+
+**Fichiers existants modifiés (risque de conflit)** :
+
+- `confiture-web-app/src/components/layout/SiteFooter.vue` : constante
+  `araVersionDate` et date dans la phrase de mention. Risque faible, la phrase
+  est déjà une customisation Talan.
+- `.upsun/config.yaml` : variable de build `VITE_ARA_UPSTREAM_DATE` de l'app
+  `frontend`.
+
+**Configuration à prévoir** : `VITE_ARA_UPSTREAM_DATE` est versionnée dans
+`.upsun/config.yaml` (date publique, pas de secret), donc rien à créer sur
+Upsun. En local, la variable est facultative : le composant retombe sur la même
+date en dur si elle est absente, pour qu'une mention légale ne puisse pas
+disparaître ou s'afficher `undefined`. **À mettre à jour à chaque merge DISIC**
+(voir la procédure de resynchronisation en haut de ce fichier).
+## Synchro DISIC de décembre 2026 (ARA-19)
+
+**Date** : 2026-12-08
+
+**Branche** : `feature/ARA-19-synchro-disic` (et `feature/ARA-19-synchro-disic-preprod` pour la preprod)
+
+**Pourquoi** : ticket ARA-19. Récupérer les 27 commits DISIC publiés depuis la
+synchro de septembre (jusqu'à `a01cb575`) sans casser nos personnalisations :
+Node 24, NestJS 12, TypeScript 6, Cypress 16, correctif du filtre impact
+(#1665), cache de la liste des audits (#1626), redirection des paramètres
+(#1621), ancres des erreurs par identifiant (#1598), microtypographie.
+
+**Conflits et décisions** :
+
+- Pages statiques de l'État (`MissingAuditPage`, `AccessibilityPage`,
+  `ContactPage`, `LegalPage`, `PrivacyPage`) : gardées supprimées, comme depuis
+  la PR #7.
+- `App.vue` : notre version (pas de bandeau questionnaire, fil d'Ariane).
+- `SiteFooter.vue` : notre pied de page Talan.
+- `enums.ts` : notre message « contactez Talan » (ARA-4).
+- `ReportErrorCriterium.vue` : ancre DISIC `<section>_<id>` et notre condition
+  sur le badge doublon (ARA-10).
+- `yarn.lock` : celui de DISIC, réconcilié par `yarn install`.
+
+**Fichiers du fork modifiés pour suivre DISIC** :
+
+- `.ddev/config.yaml` : Node 24.22.1
+- `.upsun/config.yaml` : `nodejs:24` pour les apps `api` et `frontend`
+  (version active chez Upsun). La commande de démarrage
+  `node confiture-rest-api/dist/main` reste valable.
+- `.github/workflows/e2e.yml` (fichier DISIC) : le job ne tourne que sur
+  `DISIC/Ara`. Sur le fork, il échouerait faute de secrets S3, et 9 tests sur
+  92 visent des éléments que nous avons retirés (pages de l'État, lien « Mes
+  audits » de l'en-tête) ou relèvent un défaut ARIA de notre en-tête
+  (`aria-prohibited-attr` sur `#modal-navigation-header`).
+
+**Vérifications** : build front et API, `vue-tsc`, lint, lint des styles,
+`yarn install --immutable`. Suite Cypress DISIC : 83/92, les 9 échecs viennent
+des personnalisations ci-dessus. Recette navigateur des fonctionnalités du fork
+(mot de passe du rapport, statistiques, filtres critère et doublon, export
+Jira, pied de page, fil d'Ariane) : OK.
+
+**Date de la version Ara dans le pied de page (ARA-17)** : passée au
+25/11/2026, date du dernier commit DISIC repris (`a01cb575`), dans
+`.upsun/config.yaml` (`VITE_ARA_UPSTREAM_DATE`) et dans la valeur de repli de
+`SiteFooter.vue`.
+
+**À surveiller à la prochaine synchro** : grand refacto de l'API et découpage
+du schéma Prisma (DISIC #1612, #1669, #1678, #1682), partage des audits et
+liens privés (#1450, proche du mot de passe des rapports), choix de la version
+RGAA 5 (#1670, proche d'ARA-11).
+## Entêtes collantes dans les tableaux de statistiques
+
+**Date** : 2026-12-08
+
+**Branche** : `feature/ARA-12-entetes-stats-sticky`
+
+**Pourquoi** : ticket ARA-12. Dans l'onglet « Statistiques » du rapport, garder
+les entêtes de colonnes visibles pendant la lecture des tableaux longs. À partir
+de 48rem de large, elles se collent sous la barre d'onglets au défilement de la
+page. En dessous, le tableau garde son défilement horizontal DSFR : il est alors
+limité à 70vh de haut et l'entête se colle en haut du tableau. Dépend de l'entrée
+« Onglet Statistiques du rapport ».
+
+**Fichiers ajoutés (propres au fork)** : aucun.
+
+**Fichiers existants modifiés (risque de conflit)** :
+
+- `confiture-web-app/src/components/audit/AraTabs.vue` : mesure la hauteur de la
+  barre d'onglets et l'expose au panneau dans la variable CSS
+  `--tabs-sticky-bottom`
+- `confiture-web-app/src/components/report/ReportStatistics.vue` (fichier du
+  fork) : styles des entêtes collantes
+
+**Statut** : en cours.
+
+---
+
 ## Copier le mot de passe du rapport depuis l'édition de l'audit
 
 **Date** : 2026-12-08
