@@ -371,6 +371,48 @@ const errorsCount = computed(() =>
 </template>
 
 <style scoped>
+/*
+ * Keep the column headers visible while reading a long table (ARA-12).
+ * "isolation" keeps the z-index of the headers local to the table, so they
+ * never paint over the sticky report tabs.
+ */
+.report-statistics :deep(.fr-table__container) {
+  isolation: isolate;
+}
+
+.report-statistics :deep(.fr-table__content table thead th) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/*
+ * Small screens: the tables may be wider than the screen, so the DSFR
+ * ".fr-table__container" stays their scroll container (overflow: auto). A
+ * sticky element can only stick inside its scroll container, so the height is
+ * capped and the headers stick to the top of the table while it scrolls.
+ */
+@media (width < 48em) {
+  .report-statistics :deep(.fr-table__container) {
+    max-height: 70vh;
+  }
+}
+
+/*
+ * Larger screens: the tables fit the width, the container no longer scrolls
+ * and the headers stick right under the report tabs while the page scrolls
+ * ("--tabs-sticky-bottom" is set by AraTabs).
+ */
+@media (width >= 48em) {
+  .report-statistics :deep(.fr-table__container) {
+    overflow: visible;
+  }
+
+  .report-statistics :deep(.fr-table__content table thead th) {
+    top: var(--tabs-sticky-bottom, 0);
+  }
+}
+
 .statistics-note {
   padding: 1.5rem;
   background: var(--background-alt-grey);
