@@ -392,7 +392,7 @@ const errorsCount = computed(() =>
  * sticky element can only stick inside its scroll container, so the height is
  * capped and the headers stick to the top of the table while it scrolls.
  */
-@media (width < 48em) {
+@media (width < 48rem) {
   .report-statistics :deep(.fr-table__container) {
     max-height: 70vh;
   }
@@ -401,11 +401,17 @@ const errorsCount = computed(() =>
 /*
  * Larger screens: the tables fit the width, the container no longer scrolls
  * and the headers stick right under the report tabs while the page scrolls
- * ("--tabs-sticky-bottom" is set by AraTabs).
+ * ("--tabs-sticky-bottom" is set by AraTabs). A page name without spaces is
+ * the only unbreakable value: it wraps instead of overflowing the panel.
+ * Scoped to that column so the layout of the other tables is unchanged.
  */
-@media (width >= 48em) {
+@media (width >= 48rem) {
   .report-statistics :deep(.fr-table__container) {
     overflow: visible;
+  }
+
+  .statistics-pages td:first-child {
+    overflow-wrap: anywhere;
   }
 
   .report-statistics :deep(.fr-table__content table thead th) {
