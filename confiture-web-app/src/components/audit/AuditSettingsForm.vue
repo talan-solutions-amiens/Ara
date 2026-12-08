@@ -76,6 +76,9 @@ const auditorEmail = ref(props.audit?.auditorEmail || "");
 const auditorName = ref(props.audit?.auditorName ?? "");
 
 const pagesSampleRef = ref<InstanceType<typeof PagesSample>>();
+
+const hasDataChanged = ref(false);
+
 /**
  * Create a new page and focus its name field.
  */
@@ -95,10 +98,15 @@ function onSubmit() {
   });
 }
 
+function onChange() {
+  hasDataChanged.value = true;
+  emit("change");
+}
+
 watch(
   pages,
   () => {
-    emit("change");
+    onChange();
   },
   { deep: true }
 );
@@ -141,10 +149,10 @@ const currentProcedureName = procedureName.value;
       v-model="procedureName"
       class="fr-mb-6w"
       label="Nom du site ou du service audité"
-      hint="Exemples : Service-Public, Demande de permis de conduire"
+      hint="Exemples&nbsp;: Service-Public, Demande de permis de conduire"
       required
       :validation="[REQUIRED('Champ obligatoire. Saisissez le nom du site ou du service à auditer.')]"
-      @update:model-value="emit('change')"
+      @update:model-value="onChange"
     />
 
     <h2 class="fr-h4 fr-mb-3w">Type d’audit</h2>
@@ -158,7 +166,7 @@ const currentProcedureName = procedureName.value;
         :checked="auditType === type.value"
         :goals="type.goals"
         :documentation-link="type.documentation"
-        @update:model-value="emit('change')"
+        @update:model-value="onChange"
       />
     </div>
 
@@ -194,7 +202,7 @@ const currentProcedureName = procedureName.value;
         v-model="auditorName"
         label="Prénom et nom (optionnel)"
         hint="Sera affiché dans le rapport d’audit pour permettre à la personne qui a demandé l’audit de vous identifier en cas de question."
-        @update:model-value="emit('change')"
+        @update:model-value="onChange"
       />
 
       <DsfrFieldWithValidation
@@ -202,19 +210,19 @@ const currentProcedureName = procedureName.value;
         v-model="auditorEmail"
         class="fr-mb-0"
         label="Adresse e-mail"
-        hint="Format attendu : nom@domaine.fr"
+        hint="Format attendu&nbsp;: nom@domaine.fr"
         type="email"
         required
         :validation="[
           REQUIRED('Champ obligatoire. Saisissez votre adresse e-mail.'),
-          EMAIL('Le format de l’adresse e-mail est incorrect. Veuillez saisir une adresse e-mail au format : nom@domaine.fr')
+          EMAIL('Le format de l’adresse e-mail est incorrect. Veuillez saisir une adresse e-mail au format\u00A0: nom@domaine.fr')
         ]"
-        @update:model-value="emit('change')"
+        @update:model-value="onChange"
       />
     </fieldset>
 
     <div>
-      <button class="fr-btn fr-mt-6w" type="submit">
+      <button class="fr-btn fr-mt-6w" type="submit" :disabled="!hasDataChanged">
         Enregistrer les modifications
       </button>
 
