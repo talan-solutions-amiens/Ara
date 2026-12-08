@@ -371,6 +371,9 @@ pas de mot de passe. Dépend de l'entrée « Mot de passe par rapport ».
 
 - `confiture-web-app/src/components/audit/AuditGenerationHeader.vue` : entrée de
   menu et import de `CopyButton`
+- `confiture-web-app/src/components/audit/ReportPasswordManager.vue` (fichier du
+  fork) : met à jour l'audit en cache après régénération, sinon le bouton
+  copierait l'ancien mot de passe
 
 **Statut** : en cours.
 

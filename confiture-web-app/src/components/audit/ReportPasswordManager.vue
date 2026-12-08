@@ -4,6 +4,7 @@ import { ref } from "vue";
 import { api } from "../../api";
 import { useNotifications } from "../../composables/useNotifications";
 import { DEFAULT_NOTIFICATION_ERROR_DESCRIPTION } from "../../enums";
+import { useAuditStore } from "../../store/audit";
 import CopyButton from "../ui/CopyButton.vue";
 
 const props = defineProps<{
@@ -12,6 +13,7 @@ const props = defineProps<{
 }>();
 
 const notify = useNotifications();
+const auditStore = useAuditStore();
 
 const currentPassword = ref(props.reportPassword);
 const regenerating = ref(false);
@@ -23,6 +25,12 @@ async function regenerate() {
       .put(`/api/audits/${props.editUniqueId}/report-password`)
       .json<{ reportPassword: string }>();
     currentPassword.value = reportPassword;
+    // Keep the cached audit in sync: the "Copy report password" action of the
+    // audit page reads it and the audit is not refetched (ARA-15).
+    const audit = auditStore.entities[props.editUniqueId];
+    if (audit) {
+      audit.reportPassword = reportPassword;
+    }
     notify("success", undefined, "Nouveau mot de passe généré");
   } catch {
     notify(
