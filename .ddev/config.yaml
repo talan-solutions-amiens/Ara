@@ -2,7 +2,7 @@ name: ara
 type: generic
 docroot: ""
 webserver_type: nginx-fpm
-nodejs_version: "22.14.0"
+nodejs_version: "24.22.1"
 corepack_enable: true
 
 # Même version qu'en production (voir .upsun/config.yaml)

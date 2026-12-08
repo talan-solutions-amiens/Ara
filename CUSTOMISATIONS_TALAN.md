@@ -353,6 +353,57 @@ Statistiques » et « Export des erreurs en tickets Jira ».
 
 ---
 
+## Synchro DISIC de décembre 2026 (ARA-19)
+
+**Date** : 2026-12-08
+
+**Branche** : `feature/ARA-19-synchro-disic` (et `feature/ARA-19-synchro-disic-preprod` pour la preprod)
+
+**Pourquoi** : ticket ARA-19. Récupérer les 27 commits DISIC publiés depuis la
+synchro de septembre (jusqu'à `a01cb575`) sans casser nos personnalisations :
+Node 24, NestJS 12, TypeScript 6, Cypress 16, correctif du filtre impact
+(#1665), cache de la liste des audits (#1626), redirection des paramètres
+(#1621), ancres des erreurs par identifiant (#1598), microtypographie.
+
+**Conflits et décisions** :
+
+- Pages statiques de l'État (`MissingAuditPage`, `AccessibilityPage`,
+  `ContactPage`, `LegalPage`, `PrivacyPage`) : gardées supprimées, comme depuis
+  la PR #7.
+- `App.vue` : notre version (pas de bandeau questionnaire, fil d'Ariane).
+- `SiteFooter.vue` : notre pied de page Talan.
+- `enums.ts` : notre message « contactez Talan » (ARA-4).
+- `ReportErrorCriterium.vue` : ancre DISIC `<section>_<id>` et notre condition
+  sur le badge doublon (ARA-10).
+- `yarn.lock` : celui de DISIC, réconcilié par `yarn install`.
+
+**Fichiers du fork modifiés pour suivre DISIC** :
+
+- `.ddev/config.yaml` : Node 24.22.1
+- `.upsun/config.yaml` : `nodejs:24` pour les apps `api` et `frontend`
+  (version active chez Upsun). La commande de démarrage
+  `node confiture-rest-api/dist/main` reste valable.
+- `.github/workflows/e2e.yml` (fichier DISIC) : le job ne tourne que sur
+  `DISIC/Ara`. Sur le fork, il échouerait faute de secrets S3, et 9 tests sur
+  92 visent des éléments que nous avons retirés (pages de l'État, lien « Mes
+  audits » de l'en-tête) ou relèvent un défaut ARIA de notre en-tête
+  (`aria-prohibited-attr` sur `#modal-navigation-header`).
+
+**Vérifications** : build front et API, `vue-tsc`, lint, lint des styles,
+`yarn install --immutable`. Suite Cypress DISIC : 83/92, les 9 échecs viennent
+des personnalisations ci-dessus. Recette navigateur des fonctionnalités du fork
+(mot de passe du rapport, statistiques, filtres critère et doublon, export
+Jira, pied de page, fil d'Ariane) : OK.
+
+**À surveiller à la prochaine synchro** : grand refacto de l'API et découpage
+du schéma Prisma (DISIC #1612, #1669, #1678, #1682), partage des audits et
+liens privés (#1450, proche du mot de passe des rapports), choix de la version
+RGAA 5 (#1670, proche d'ARA-11).
+
+**Statut** : en cours.
+
+---
+
 ## Template pour une nouvelle entrée
 
 ```markdown

@@ -63,10 +63,10 @@ function getLabelError(notCompliantItemId?: number) {
     <ul role="list" class="fr-raw-list">
       <li
         v-for="(notCompliantItem, index) in notCompliantItems"
-        :key="index"
+        :key="notCompliantItem.id"
         class="criterium-not-compliant-item"
       >
-        <div :id="`${sectionId}_erreur_${index + 1}`" class="criterium-not-compliant-item-header">
+        <div :id="`${sectionId}_${notCompliantItem.id}`" class="criterium-not-compliant-item-header">
           <ul v-if="notCompliantItem.userImpact || notCompliantItem.quickWin || notCompliantItem.potentialDuplicate" class="criterium-not-compliant-item-badges fr-badges-group fr-mb-2w">
             <li v-if="notCompliantItem.userImpact">
               <p
@@ -91,14 +91,14 @@ function getLabelError(notCompliantItemId?: number) {
             </li>
           </ul>
 
-          <a :href="`#${sectionId}_erreur_${index + 1}`" class="fr-btn fr-icon-links-line fr-btn--tertiary-no-outline fr-btn--sm">
+          <a :href="`#${sectionId}_${notCompliantItem.id}`" class="fr-btn fr-icon-links-line fr-btn--tertiary-no-outline fr-btn--sm">
             <span class="fr-sr-only">ancre vers l'erreur {{ index + 1 }} du critère {{ error.topic }}.{{ error.criterium }}</span>
           </a>
         </div>
 
         <h3 class="fr-mb-3v">
           <span class="fr-sr-only">{{ getLabelError(notCompliantItem.id) }}</span>
-          <span v-if="notCompliantItem.title" class="fr-sr-only"> : </span>
+          <span v-if="notCompliantItem.title" class="fr-sr-only">&nbsp;:&nbsp;</span>
           <span v-if="notCompliantItem.title">
             {{ notCompliantItem.title }}
           </span>
@@ -110,7 +110,6 @@ function getLabelError(notCompliantItemId?: number) {
             notCompliantItem.comment &&
               !isTiptapDocumentEmpty(notCompliantItem.comment)
           "
-          :key="error.topic + '.' + error.criterium"
           :document="notCompliantItem.comment"
         />
         <p v-else class="criterium-not-compliant-item-no-erreur">
