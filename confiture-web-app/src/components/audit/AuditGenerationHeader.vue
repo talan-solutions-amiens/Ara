@@ -21,6 +21,7 @@ import {
   slugify
 } from "../../utils";
 import SummaryCard, { SummaryCardThemes } from "../SummaryCard.vue";
+import CopyButton from "../ui/CopyButton.vue";
 import Dropdown from "../ui/Dropdown.vue";
 import AuditProgressBar from "./AuditProgressBar.vue";
 import DeleteModal from "./DeleteModal.vue";
@@ -359,6 +360,19 @@ onMounted(() => {
                   Consulter le rapport
                   <span v-if="!isOffline" class="fr-sr-only">(nouvelle fenêtre)</span>
                 </component>
+              </li>
+              <li
+                v-if="auditStore.currentAudit?.reportPassword"
+                class="fr-p-0 dropdown-item"
+              >
+                <CopyButton
+                  data-keep-open
+                  :no-outline="true"
+                  label="Copier le mot de passe du rapport"
+                  success-label="Mot de passe copié"
+                  icon="fr-icon-lock-line"
+                  :content-to-copy="auditStore.currentAudit.reportPassword"
+                />
               </li>
               <li aria-hidden="true" class="dropdown-separator" />
               <li class="fr-p-0 dropdown-item">
