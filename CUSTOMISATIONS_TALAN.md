@@ -353,6 +353,29 @@ Statistiques » et « Export des erreurs en tickets Jira ».
 
 ---
 
+## Copier le mot de passe du rapport depuis l'édition de l'audit
+
+**Date** : 2026-12-08
+
+**Branche** : `feature/ARA-15-copier-mot-de-passe-rapport`
+
+**Pourquoi** : ticket ARA-15. Dans le menu « Actions » de la page d'édition d'un
+audit, un bouton « Copier le mot de passe du rapport » sous « Consulter le
+rapport », pour transmettre le mot de passe sans passer par les paramètres de
+l'audit. Réutilise `CopyButton` comme le tableau de bord ; masqué si l'audit n'a
+pas de mot de passe. Dépend de l'entrée « Mot de passe par rapport ».
+
+**Fichiers ajoutés (propres au fork)** : aucun.
+
+**Fichiers existants modifiés (risque de conflit)** :
+
+- `confiture-web-app/src/components/audit/AuditGenerationHeader.vue` : entrée de
+  menu et import de `CopyButton`
+
+**Statut** : en cours.
+
+---
+
 ## Template pour une nouvelle entrée
 
 ```markdown
