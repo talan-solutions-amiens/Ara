@@ -74,7 +74,7 @@ function confirmDuplicate(name: string) {
       isDuplicationLoading.value = false;
       duplicateModal.value?.hide();
 
-      const [notifyTitle, notifyDescription] = accountStore.account ? [undefined, `Audit « ${name} » créé`] : [`Audit « ${name} » créé`, "Un lien d’accès à l’audit vous a été envoyé par e-mail"];
+      const [notifyTitle, notifyDescription] = accountStore.account ? [undefined, `Audit «&nbsp;${name}&nbsp;» créé`] : [`Audit «&nbsp;${name}&nbsp;» créé`, "Un lien d’accès à l’audit vous a été envoyé par e-mail"];
       notify("success", notifyTitle, notifyDescription, {
         action: {
           label: "Accéder à l’audit",
@@ -111,7 +111,7 @@ async function transferAudit(newEmail: string) {
 
     transferModalRef.value?.hide();
 
-    notify("success", `Audit « ${props.auditName} » transféré`, `Lien d’accès envoyé à ${newEmail}`);
+    notify("success", `Audit «&nbsp;${props.auditName}&nbsp;» transféré`, `Lien d’accès envoyé à ${newEmail}`);
 
     router.push({
       name: accountStore.account ? "account-dashboard" : "home"
@@ -137,7 +137,7 @@ function confirmDelete() {
     .then(() => {
       resultStore.$reset();
 
-      notify("success", undefined, `Audit « ${auditName} » supprimé`);
+      notify("success", undefined, `Audit «&nbsp;${auditName}&nbsp;» supprimé`);
 
       if (accountStore.account) {
         router.push({ name: "account-dashboard" });
@@ -247,11 +247,8 @@ onMounted(() => {
   </div>
 
   <h1 class="fr-mb-3v">
-    Audit
-    <span class="fr-sr-only">
-      Ara enregistre automatiquement vos saisies. Vous serez alerté en cas de
-      problème lié à l’enregistrement
-    </span>
+    Audit<span class="fr-sr-only">&nbsp;Ara enregistre automatiquement vos saisies.
+      Vous serez alerté en cas de problème lié à l’enregistrement.</span>
   </h1>
   <p class="fr-text--xl fr-mb-4w">{{ auditName }}</p>
 
@@ -289,7 +286,7 @@ onMounted(() => {
             toutes les pages pour terminer votre audit.
           </p>
           <p class="fr-text--xs fr-mb-0">
-            À noter : les critères des
+            À noter&nbsp;: les critères des
             <strong>éléments transverses</strong> sont optionnels. Ils sont pris
             en compte dans le calcul du taux mais pas dans la progression de
             l’audit.
@@ -356,8 +353,7 @@ onMounted(() => {
                   target="_blank"
                   :disabled="isOffline ? true : undefined"
                 >
-                  Consulter le rapport
-                  <span v-if="!isOffline" class="fr-sr-only">(nouvelle fenêtre)</span>
+                  Consulter le rapport<span v-if="!isOffline" class="fr-sr-only">&nbsp;de l’audit {{ auditName }} (nouvelle fenêtre)</span>
                 </component>
               </li>
               <li aria-hidden="true" class="dropdown-separator" />
@@ -369,7 +365,7 @@ onMounted(() => {
                     params: { uniqueId: editUniqueId }
                   }"
                 >
-                  Modifier les paramètres <span class="fr-hidden fr-unhidden-lg">de l’audit</span>
+                  Modifier les paramètres<span class="fr-sr-only">&nbsp;de l’audit {{ auditName }}</span>
                 </RouterLink>
               </li>
               <li class="dropdown-item">
@@ -377,8 +373,7 @@ onMounted(() => {
                   class="fr-btn fr-btn--tertiary-no-outline fr-btn--icon-left fr-icon-file-copy-line"
                   @click="duplicateModal?.show()"
                 >
-                  Dupliquer l’audit
-                  <span class="fr-sr-only"> {{ auditName }}</span>
+                  Dupliquer<span class="fr-sr-only">&nbsp;l’audit {{ auditName }}</span>
                 </button>
               </li>
               <li class="dropdown-item dropdown-item--with-meta">
@@ -388,8 +383,7 @@ onMounted(() => {
                   @click="transferModalRef?.show()"
                 >
                   <span>
-                    Transférer l’audit
-                    <span class="fr-sr-only"> {{ auditName }}</span>
+                    Transférer<span class="fr-sr-only">&nbsp;l’audit {{ auditName }}</span>
                   </span>
                   <span v-if="!canTransferAudit" class="fr-text--xs fr-text--regular dropdown-item-meta">
                     Seul le propriétaire peut transférer l’audit
@@ -405,7 +399,7 @@ onMounted(() => {
                 >
                   Exporter l’audit
                   <span class="fr-text--xs fr-text--regular download-meta">
-                    CSV – {{ formatBytes(csvExportSizeEstimation, 2) }}
+                    CSV –&nbsp;{{ formatBytes(csvExportSizeEstimation, 2) }}
                   </span>
                 </a>
               </li>
@@ -420,7 +414,7 @@ onMounted(() => {
                   class="fr-btn fr-btn--tertiary-no-outline fr-btn--icon-left fr-icon-delete-line fr-m-0 danger-button--secondary"
                   @click="deleteModal?.show()"
                 >
-                  Supprimer l’audit
+                  Supprimer l’audit<span class="fr-sr-only">&nbsp;{{ auditName }}</span>
                 </button>
               </li>
             </ul>
@@ -458,7 +452,7 @@ onMounted(() => {
   <DuplicateModal
     :id="uniqueId"
     ref="duplicateModal"
-    :original-audit-name="auditStore.currentAudit?.procedureName"
+    :original-audit-name="auditName"
     :is-loading="isDuplicationLoading"
     @confirm="confirmDuplicate"
     @closed="
