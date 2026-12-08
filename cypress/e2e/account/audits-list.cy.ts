@@ -4,7 +4,11 @@ describe("Audits list", () => {
   // Create an logged in account and 4 associated audits (1 completed, 1 pristine and 2 in progress)
   beforeEach(() => {
     cy.createTestAccount({ login: true }).then(({ username }) => {
-      cy.createTestAudit({ auditorEmail: username, isComplete: true, fillStatement: true });
+      cy.createTestAudit({
+        auditorEmail: username,
+        isComplete: true,
+        fillStatement: true
+      }).as("auditStatementFilled");
       cy.createTestAudit({ auditorEmail: username, isPristine: true });
       cy.createTestAudit({ auditorEmail: username });
       cy.createTestAudit({ auditorEmail: username }).as("audit");
@@ -125,7 +129,7 @@ describe("Audits list", () => {
 
   it("User can duplicate audit", () => {
     cy.contains("button", "Actions").click();
-    cy.contains("button", "Dupliquer l’audit").click();
+    cy.contains("button", "Dupliquer").click();
 
     cy.getByLabel("Nom de la copie").type("Audit de mon petit site (2)");
     cy.get("dialog").contains("button", "Dupliquer l’audit").click();
@@ -137,41 +141,38 @@ describe("Audits list", () => {
   });
 
   it("User can copy report link", () => {
-    cy.contains("button", "Actions").click();
-    cy.contains("button", "Copier le lien du rapport").click();
-    cy.get("@audit").then((audit) => {
+    cy.get("@auditStatementFilled").then((audit) => {
+      cy.get(".fr-badge--green-emeraude").parent().contains("button", "Actions").click()
+        .closest(".dropdown-container").contains("button", "Copier le lien du rapport").click();
       cy.assertClipboardValue(
         // @ts-ignore
         // TODO: remove `@ts-ignore` when the following issue is fixed:
         // "feat: [Add Typescript support for Aliases #8762"](https://github.com/cypress-io/cypress/issues/8762)
-        `http://localhost:3000/rapport/${audit.reportId}`
+        `http://localhost:3000/rapport/${audit.reportId}/`
       );
-      cy.contains("span", "Lien du rapport copié");
+      cy.contains("button", "Lien du rapport copié");
     });
   });
 
   it("User can copy statement link", () => {
-    cy.visit("http://localhost:3000/compte");
-
-    cy.get(".dropdown-container:last").contains("button", "Actions").click();
-    cy.contains("button", "Copier le lien de la déclaration").click();
-
-    cy.get("@audit").then((audit) => {
+    cy.get("@auditStatementFilled").then((audit) => {
+      cy.get(".fr-badge--green-emeraude").parent().contains("button", "Actions").click()
+        .closest(".dropdown-container").contains("button", "Copier le lien de la déclaration").click();
       cy.assertClipboardValue(
         // @ts-ignore
         // TODO: remove `@ts-ignore` when the following issue is fixed:
         // "feat: [Add Typescript support for Aliases #8762"](https://github.com/cypress-io/cypress/issues/8762)
-        `http://localhost:3000/declaration/${audit.reportId}`
+        `http://localhost:3000/declaration/${audit.reportId}/`
       );
-      cy.contains("span", "Lien de la déclaration copié");
+      cy.contains("button", "Lien de la déclaration copié");
     });
   });
 
   it("User can download audit", () => {
-    cy.exec("rm -rf cypress/downloads");
+    cy.task("clearDownloads");
 
     cy.contains("Actions").click();
-    cy.contains("Télécharger l’audit").click();
+    cy.contains("Télécharger la grille d’audit").click();
 
     cy.readFile("cypress/downloads/audit-audit-de-mon-petit-site.csv");
   });
@@ -189,7 +190,7 @@ describe("Audits list", () => {
     const newEmail = "example@domain.com";
 
     cy.contains("button", "Actions").click();
-    cy.contains("button", "Transférer l’audit").click();
+    cy.contains("button", "Transférer").click();
 
     // Fill form
     cy.getByLabel("Adresse e-mail du destinataire")

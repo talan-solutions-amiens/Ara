@@ -6,7 +6,7 @@ applications:
   api:
     source:
       root: "/"
-    type: "nodejs:22"
+    type: "nodejs:24"
 
     build:
       flavor: none
@@ -76,7 +76,7 @@ applications:
   frontend:
     source:
       root: "/"
-    type: "nodejs:22"
+    type: "nodejs:24"
 
     build:
       flavor: none
@@ -115,7 +115,7 @@ applications:
         # Date de dernière mise à jour de la version d'Ara réutilisée, affichée
         # dans le pied de page (exigence de la Licence Ouverte 2.0).
         # À reporter à chaque merge DISIC, voir CUSTOMISATIONS_TALAN.md.
-        VITE_ARA_UPSTREAM_DATE: "17/09/2026"
+        VITE_ARA_UPSTREAM_DATE: "25/11/2026"
 
     # Variables de build Vite (optionnelles, pour Sentry)
     # À définir via `upsun variable:create --prefix env: --build true` :
