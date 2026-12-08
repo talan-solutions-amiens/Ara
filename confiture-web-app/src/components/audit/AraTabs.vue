@@ -171,6 +171,17 @@ useResizeObserver(bodyEl, () => {
   }px )`;
 });
 
+// Bottom edge of the sticky tabs, exposed to the panel content as
+// "--tabs-sticky-bottom" so that it can stick its own elements (table headers)
+// right under the tabs (Talan, ARA-12).
+const tabsHeight = ref(0);
+useResizeObserver(tabsWrapperRef, () => {
+  tabsHeight.value = tabsWrapperRef.value?.offsetHeight ?? 0;
+});
+const tabsStickyBottom = computed(
+  () => `calc(${props.stickyTop} + ${tabsHeight.value}px)`
+);
+
 watch(
   () => routerRoute.params.tabSlug,
   (newValue) => {
@@ -255,7 +266,13 @@ watch(
       </li>
     </ul>
   </div>
-  <div class="panel-container" :style="{ '--min-height': panelMinHeight }">
+  <div
+    class="panel-container"
+    :style="{
+      '--min-height': panelMinHeight,
+      '--tabs-sticky-bottom': tabsStickyBottom
+    }"
+  >
     <RouterView v-slot="{ Component }">
       <!-- Component should be AraTabsPanel (see router) -->
       <component
