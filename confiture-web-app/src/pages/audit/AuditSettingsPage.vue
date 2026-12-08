@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { ref } from "vue";
-import { onBeforeRouteLeave, useRoute, useRouter } from "vue-router";
+import { ref, computed } from "vue";
+import { onBeforeRouteLeave, RouteLocationRaw, useRoute, useRouter } from "vue-router";
 
 import AuditSettingsForm from "../../components/audit/AuditSettingsForm.vue";
 import LeaveModal from "../../components/audit/LeaveModal.vue";
@@ -8,7 +8,7 @@ import PageMeta from "../../components/PageMeta";
 import { useNotifications } from "../../composables/useNotifications";
 import { usePreviousRoute } from "../../composables/usePreviousRoute";
 import { useWrappedFetch } from "../../composables/useWrappedFetch";
-import { DEFAULT_NOTIFICATION_ERROR_DESCRIPTION, DEFAULT_NOTIFICATION_ERROR_TITLE } from "../../enums";
+import { DEFAULT_NOTIFICATION_ERROR_DESCRIPTION, DEFAULT_NOTIFICATION_ERROR_TITLE, FirstTab } from "../../enums";
 import { useAuditStore, useResultsStore } from "../../store";
 import { AuditPage, AuditType } from "../../types";
 
@@ -33,8 +33,6 @@ function showLeaveModal() {
   leaveModalRef.value?.show();
 }
 
-const settingsFormRef = ref<InstanceType<typeof AuditSettingsForm>>();
-
 function confirmLeave() {
   leaveModalRef.value?.hide();
   confirmedLeave.value = true;
@@ -54,6 +52,27 @@ onBeforeRouteLeave((to) => {
     leaveModalDestination.value = to.fullPath;
     showLeaveModal();
     return false;
+  }
+});
+
+const nextRoute = computed((): RouteLocationRaw => {
+  if (previousRoute.route) {
+    if (previousRoute.route.name === "audit-generation-full") {
+      return {
+        name: "audit-generation-full",
+        params: {
+          uniqueId: auditUniqueId,
+          tabSlug: FirstTab.AUDIT_SLUG
+        }
+      };
+    } else {
+      return previousRoute.route;
+    }
+  } else {
+    return {
+      name: "audit-overview",
+      params: { uniqueId: auditUniqueId }
+    };
   }
 });
 
@@ -80,7 +99,7 @@ function submitSettings(data: {
         notify(
           "success",
           undefined,
-          `Paramètres de l’audit « ${data.procedureName} » mis à jour`,
+          `Paramètres de l’audit «&nbsp;${data.procedureName}&nbsp;» mis à jour`,
           { action:
               {
                 label: "Accéder à l’audit",
@@ -97,10 +116,7 @@ function submitSettings(data: {
         resultsStore.$reset();
       }
 
-      router.push(previousRoute.route ?? {
-        name: "audit-overview",
-        params: { uniqueId: auditUniqueId }
-      });
+      router.push(nextRoute.value);
     })
     .catch((err) => {
       console.error(err);
@@ -122,7 +138,6 @@ function submitSettings(data: {
 
   <AuditSettingsForm
     v-if="auditStore.currentAudit"
-    ref="settingsFormRef"
     :audit="auditStore.currentAudit"
     :edit-unique-id="auditUniqueId"
     :report-password="auditStore.currentAudit.reportPassword"
@@ -132,7 +147,7 @@ function submitSettings(data: {
 
   <LeaveModal
     ref="leaveModalRef"
-    title="Quitter sans enregistrer vos modifications ?"
+    title="Quitter sans enregistrer vos modifications&#8239;?"
     icon="fr-icon-warning-line"
     confirm="Quitter sans enregistrer"
     cancel="Reprendre les modifications"
